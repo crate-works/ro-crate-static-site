@@ -22,33 +22,14 @@
 
       .landing-shell {
         min-height: 100vh;
-        padding: 24px 0 48px;
+        padding: 0 0 48px;
       }
 
-      .landing-title {
-        width: 100%;
-        margin: 0 auto;
-        padding: 18px 24px;
-        background: #000;
-        color: #fff;
-        text-align: center;
-        font-size: 2.1em;
-        line-height: 1.2;
+      .root-entity .entity-header-row {
+        position: static;
+        padding-right: 15px;
       }
 
-      .landing-details-link {
-        width: 100%;
-        text-align: center;
-        margin: 8px 0 16px;
-      }
-
-      .landing-details-link a {
-        display: inline-block;
-        color: #000;
-        font-size: 1.1em;
-        text-decoration: underline dotted 2px;
-        text-underline-offset: 4px;
-      }
       h3 {
         font-size: 0.6em;
         line-height: 0;
@@ -550,41 +531,39 @@
         scope.querySelector(".count").innerText = `(${found} / ${items.length})`;
       }
 
+      // The root data entity is the page itself; every other entity is an overlay (.entity, shown by
+      // :target). Closing an overlay goes back to whatever was underneath it (the root page, or a
+      // browse-by-type list), so the page keeps its place.
       document.addEventListener("DOMContentLoaded", function () {
-        var rootOverlay = document.getElementById("{{ data.entryPoint | urlencode }}");
-        var shouldShowRootFromReload = false;
-        try {
-          shouldShowRootFromReload =
-            sessionStorage.getItem("showRootOverlayOnNextLoad") === "1";
-          sessionStorage.removeItem("showRootOverlayOnNextLoad");
-        } catch (e) {
-          // Ignore storage errors in restricted browser contexts.
+        var baseHash = "";
+        function overlayFor(hash) {
+          if (!hash || hash.length < 2) return null;
+          var el = document.getElementById(hash.slice(1));
+          return el && el.classList.contains("entity") ? el : null;
         }
-
-        if (rootOverlay && (shouldShowRootFromReload || !window.location.hash)) {
-          window.location.hash = "#{{ data.entryPoint | urlencode }}";
+        function remember() {
+          if (!overlayFor(window.location.hash)) baseHash = window.location.hash;
         }
+        function closeOverlay() {
+          // An id that isn't in the page clears :target without scrolling
+          window.location.hash = baseHash || "#_";
+        }
+        remember();
+        window.addEventListener("hashchange", remember);
 
         document.querySelectorAll(".entity").forEach(function (overlay) {
           overlay.addEventListener("click", function (event) {
-            if (event.target.closest(".entity-panel")) {
-              return;
+            if (event.target.closest(".entity-close")) {
+              event.preventDefault();
+              closeOverlay();
+            } else if (!event.target.closest(".entity-panel")) {
+              closeOverlay();
             }
-            var closeTarget = overlay.getAttribute("data-close-target");
-            if (!closeTarget) {
-              closeTarget = "{{ data.entryPoint | urlencode }}";
-            }
-            window.location.hash = "#" + closeTarget;
           });
         });
-      });
-
-      window.addEventListener("beforeunload", function () {
-        try {
-          sessionStorage.setItem("showRootOverlayOnNextLoad", "1");
-        } catch (e) {
-          // Ignore storage errors in restricted browser contexts.
-        }
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && overlayFor(window.location.hash)) closeOverlay();
+        });
       });
     </script>
   </head>
@@ -766,7 +745,7 @@
           {%- if class == "entity" %}
             <a class="entity-close" href="#{{ effectiveCloseTargetId | urlencode }}" title="Close">×</a>
           {%- endif %}
-          {{ root () }}
+          {%- if class == "entity" %}{{ root () }}{%- endif %}
           <h2>
             {%- if item.props and "http://schema.org/name" in item.props and item.props["http://schema.org/name"].fwd %}
               {{ item.props["http://schema.org/name"].fwd[0].value }}
@@ -783,6 +762,7 @@
             <span class="entity-identifier">ID: {{ item.id }}</span>
           </div>
         </div>
+        {%- if class == "root-entity" %}{{ browse() }}{%- endif %}
 
         <!--Section for files if they are avails-->
         {%- set htmlRegex = r/(\.txt)$|(\.html?)$/i %}
@@ -874,14 +854,7 @@
       </div>
     {%- endmacro %}
 
-    <div id="__home__" class="landing-shell">
-      <h1 class="landing-title">
-        {{ data.ids[data.entryPoint].props["http://schema.org/name"].fwd[0].value if data.ids[data.entryPoint].props["http://schema.org/name"] else "RO-Crate" }}
-      </h1>
-      <p class="landing-details-link">
-        <a href="#{{ data.entryPoint | urlencode }}">Details</a>
-      </p>
-
+    {%- macro browse() %}
       <section class="browse">
         {{ crateNav() }}
         {%- for type, list in data.types %}
@@ -917,10 +890,16 @@
           </div>
         {%- endfor %}
       </section>
+    {%- endmacro %}
+
+    <div id="__home__" class="landing-shell">
+      {{ display(data.ids[data.entryPoint], "root-entity", data.entryPoint) }}
     </div>
 
     {%- for id, entity in data.ids %}
-      {{ display(entity, "entity", id, "__home__" if id == data.entryPoint else data.entryPoint) }}
+      {%- if id != data.entryPoint %}
+        {{ display(entity, "entity", id, data.entryPoint) }}
+      {%- endif %}
     {%- endfor %}
   </body>
 </html>
