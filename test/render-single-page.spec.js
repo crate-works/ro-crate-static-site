@@ -36,3 +36,33 @@ describe("renderSinglePage", function () {
     assert.match(html, /<div id="ro-crate-metadata.json" class="entity"/);
   });
 });
+
+describe("renderSinglePage file previews", function () {
+  const files = {
+    "data.csv": "name,note\nAlice,\"<b>bold</b>\"\n",
+    "doc.pdf": "%PDF",
+    "song.mp3": "",
+  };
+  const fileCrate = {
+    "@context": "https://w3id.org/ro/crate/1.1/context",
+    "@graph": [
+      { "@id": "ro-crate-metadata.json", "@type": "CreativeWork", conformsTo: { "@id": "https://w3id.org/ro/crate/1.1" }, about: { "@id": "./" } },
+      { "@id": "./", "@type": "Dataset", name: "Test", hasPart: Object.keys(files).map((id) => ({ "@id": id })) },
+      ...Object.keys(files).map((id) => ({ "@id": id, "@type": "File", name: id })),
+    ],
+  };
+
+  it("shows CSV files as an escaped table, PDFs in a frame and audio in a player", async function () {
+    const html = await renderSinglePage({ crate: fileCrate, layouts, getFileContent: (id) => files[id] });
+    assert.match(html, /<th>name<\/th><th>note<\/th>/);
+    assert.match(html, /<td>Alice<\/td><td>&lt;b&gt;bold&lt;\/b&gt;<\/td>/);
+    assert.match(html, /All 1 rows\./);
+    assert.match(html, /<iframe class="file-frame file-frame-pdf" src="doc.pdf" loading="lazy"/);
+    assert.match(html, /<audio class="file-audio" controls preload="none" src="song.mp3">/);
+  });
+
+  it("shows no CSV table when it can't read the file", async function () {
+    const html = await renderSinglePage({ crate: fileCrate, layouts });
+    assert.doesNotMatch(html, /<th>name<\/th>/);
+  });
+});

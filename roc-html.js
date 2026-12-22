@@ -10,7 +10,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const program = new Command();
 import { fileURLToPath } from 'url';
-import { roCrateToJSON, renderTemplate, renderMultiPage } from './lib/preview.js';
+import { roCrateToJSON, renderTemplate, renderMultiPage, addCsvPreviews } from './lib/preview.js';
 
 // Fetch the mapping JSON between conformsTo and mode
 async function fetchMapping() {
@@ -540,6 +540,12 @@ program
         }
       }
     }
+
+    // Preview CSV files as tables
+    addCsvPreviews(crateLite, (id) => {
+      const filePath = path.join(cratePath, id);
+      return fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf-8") : undefined;
+    });
 
     if (configFile) {
       // Read the template text for every page a config-driven build might
