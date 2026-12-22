@@ -7,6 +7,12 @@
       {{ data.ids[data.entryPoint].props["http://schema.org/name"].fwd[0].value if data.ids[data.entryPoint].props["http://schema.org/name"] }}
     </title>
     <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
       body {
         font-family: Arial, Helvetica, sans-serif;
         font-size: 1vw;
@@ -67,7 +73,7 @@
         z-index: 3000;
         padding: 2vh 3.5vw;
         overflow: auto;
-        background: rgba(0, 0, 0, 0.15);
+        background: rgba(0, 0, 0, 0.45);
       }
       .entity:target {
         display: block;
@@ -77,7 +83,7 @@
         background: #fff;
         min-height: 96vh;
         max-width: 1800px;
-        margin: 150px auto 0;
+        margin: 0 auto;
         overflow-x: hidden;
         box-shadow: 0 10px 26px rgba(17, 17, 17, 0.14);
       }
@@ -436,6 +442,61 @@
         color: #000;
       }
 
+      /* Browse by type: a card like the property tables in the entity panels */
+      .type-list {
+        width: 100%;
+        margin-top: 20px;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 10px 26px rgba(17, 17, 17, 0.14);
+      }
+      .type-list h2 {
+        margin: 0;
+        padding: 25px 50px;
+        background-color: #000;
+        color: #fff;
+        font-size: 1.5vw;
+      }
+      .type-list-total {
+        font-weight: normal;
+      }
+      .type-list-filter {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 15px 50px;
+        background-color: #f0f0ee;
+        border-bottom: 1px solid #ddd;
+      }
+      .type-list-filter label {
+        font-weight: bold;
+      }
+      .type-list-filter input {
+        flex: 1;
+        font: inherit;
+        padding: 0.5em 1em;
+        border: none;
+        border-bottom: 1px solid #4e4e4e;
+        background-color: #fff;
+      }
+      .type-list .long {
+        max-height: 60vh;
+        overflow-y: auto;
+      }
+      .type-list .long > div,
+      .type-list .short > div {
+        padding: 8px 50px;
+      }
+      .type-list .long > div:nth-child(odd),
+      .type-list .short > div:nth-child(odd) {
+        background-color: #f9fbf9;
+      }
+      .type-list .long > div:nth-child(even),
+      .type-list .short > div:nth-child(even) {
+        background-color: #f0f0ee;
+      }
+
       iframe {
         background-color: #f5f5f5;
         border: none;
@@ -474,22 +535,19 @@
     </style>
 
     <script>
+      // Filter a long list as the user types. The input, the count and the list (.long) share a
+      // container: the nearest .filterable, or the input's parent.
       function search(input) {
-        li = input.parentNode.getElementsByTagName("div");
-        filter = input.value.toUpperCase();
-        count = li.length;
-        found = 0;
-        for (i = 0; i < li.length; i++) {
-          txtValue = li[i].textContent.toUpperCase() || "";
-          if (txtValue.indexOf(filter) > -1) {
-            li[i].style.display = "";
-            found++;
-          } else {
-            li[i].style.display = "none";
-          }
+        var scope = input.closest(".filterable") || input.parentNode;
+        var items = scope.querySelector(".long").children;
+        var filter = input.value.toUpperCase();
+        var found = 0;
+        for (var i = 0; i < items.length; i++) {
+          var match = (items[i].textContent || "").toUpperCase().indexOf(filter) > -1;
+          items[i].style.display = match ? "" : "none";
+          if (match) found++;
         }
-        input.parentNode.getElementsByClassName("count")[0].innerText =
-          `${found - 1} /  ${count - 1}`;
+        scope.querySelector(".count").innerText = `(${found} / ${items.length})`;
       }
 
       document.addEventListener("DOMContentLoaded", function () {
@@ -828,13 +886,16 @@
         {{ crateNav() }}
         {%- for type, list in data.types %}
           <div id="types_{{ type }}" class="drop-down">
-            <div class="entity-grid">
-              <h2>{{ type }} ({{ list.length }})</h2>
+            <div class="type-list filterable">
+              <h2>{{ type }} <span class="type-list-total">({{ list.length }})</span></h2>
 
               {%- set isLong = list.length > 9 %}
               {%- if isLong %}
-                <input class="border" onkeyup="res = search(this)" />
-                <span class="count"> ({{ list.length }} / {{ list.length }})</span>
+                <div class="type-list-filter">
+                  <label for="filter_{{ type }}">Filter</label>
+                  <input id="filter_{{ type }}" type="search" onkeyup="search(this)" oninput="search(this)" />
+                  <span class="count">({{ list.length }} / {{ list.length }})</span>
+                </div>
               {%- endif %}
 
               <div class="{{ 'long' if isLong else 'short' }}">
