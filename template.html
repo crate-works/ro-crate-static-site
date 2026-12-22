@@ -351,7 +351,7 @@
 
       .browse p {
         display: inline;
-        margin-left: 5px;
+        margin: 0.5em 0 0 5px;
       }
 
       .find_button {
@@ -441,6 +441,87 @@
       }
       .type-list-total {
         font-weight: normal;
+      }
+      .type-list h2 {
+        position: relative;
+        padding-right: 72px;
+      }
+      .type-list .type-list-close {
+        position: absolute;
+        top: 50%;
+        right: 16px;
+        transform: translateY(-50%);
+        width: 34px;
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        border: 1px solid #aebbb5;
+        background: #fff;
+        color: #111;
+        font-size: 18px;
+        line-height: 1;
+        text-decoration: none;
+      }
+      .type-list .type-list-close:hover {
+        background: #f2f2f2;
+      }
+
+      /* Browse by type: a disclosure of links, which works without scripting */
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .type-nav {
+        display: inline-block;
+        min-width: 16em;
+        text-align: left;
+      }
+      .type-nav summary {
+        cursor: pointer;
+        list-style: none;
+        line-height: 1.5em;
+        padding: 0.5em 3.5em 0.5em 1em;
+        border-bottom: 1px solid #4e4e4e;
+        background-color: #f1f1f1;
+        position: relative;
+      }
+      .type-nav summary::-webkit-details-marker {
+        display: none;
+      }
+      .type-nav summary::after {
+        content: "▾";
+        position: absolute;
+        right: 1em;
+        color: #6f6f6f;
+      }
+      .type-nav[open] summary::after {
+        content: "▴";
+      }
+      .type-nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 6px 0;
+        background: #fff;
+        box-shadow: 0 6px 16px rgba(17, 17, 17, 0.14);
+        max-height: 50vh;
+        overflow-y: auto;
+      }
+      .type-nav li a {
+        display: block;
+        padding: 4px 1em;
+        color: #000;
+        text-decoration: none;
+      }
+      .type-nav li a:hover {
+        background: #f0f0ee;
+      }
+      .type-nav-count {
+        color: #6f6f6f;
       }
       .type-list-filter {
         display: flex;
@@ -566,6 +647,16 @@
         });
       });
     </script>
+    <!-- Everything works without scripting except filtering long lists: hide the filter boxes then -->
+    <noscript>
+      <style>
+        .type-list-filter,
+        .property-value > input,
+        .property-value > .count {
+          display: none;
+        }
+      </style>
+    </noscript>
   </head>
 
   <body>
@@ -674,14 +765,16 @@
     {%- endmacro %}
 
     {%- macro typeNav() %}
-      <select onchange="location.href=this.value">
-        <option value="disabled selected">Select a type</option>
-        {%- for type, list in data.types %}
-          {%- if type != "File" %}
-            <option value="#types_{{ type }}">{{ type }}</option>
-          {%- endif %}
-        {%- endfor %}
-      </select>
+      <details class="type-nav">
+        <summary>Select a type</summary>
+        <ul>
+          {%- for type, list in data.types %}
+            {%- if type != "File" %}
+              <li><a href="#types_{{ type }}">{{ type }} <span class="type-nav-count">({{ list.length }})</span></a></li>
+            {%- endif %}
+          {%- endfor %}
+        </ul>
+      </details>
     {%- endmacro %}
 
     {%- macro crateNav() %}
@@ -860,7 +953,10 @@
         {%- for type, list in data.types %}
           <div id="types_{{ type }}" class="drop-down">
             <div class="type-list filterable">
-              <h2>{{ type }} <span class="type-list-total">({{ list.length }})</span></h2>
+              <h2>
+                {{ type }} <span class="type-list-total">({{ list.length }})</span>
+                <a class="type-list-close" href="#_" title="Close">×</a>
+              </h2>
 
               {%- set isLong = list.length > 9 %}
               {%- if isLong %}

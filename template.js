@@ -6,7 +6,7 @@ try {
 var parentTemplate = null;
 output += "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>\n      ";
 output += runtime.suppressValue((runtime.memberLookup((runtime.memberLookup((runtime.memberLookup((runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"ids")),runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"entryPoint"))),"props")),"http://schema.org/name")?runtime.memberLookup((runtime.memberLookup((runtime.memberLookup((runtime.memberLookup((runtime.memberLookup((runtime.memberLookup((runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"ids")),runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"entryPoint"))),"props")),"http://schema.org/name")),"fwd")),0)),"value"):""), env.opts.autoescape);
-output += "\n    </title>\n    <style>\n      *,\n      *::before,\n      *::after {\n        box-sizing: border-box;\n      }\n\n      body {\n        font-family: Arial, Helvetica, sans-serif;\n        font-size: 1vw;\n        margin: 0;\n        background: #f5f5f5;\n      }\n\n      .landing-shell {\n        min-height: 100vh;\n        padding: 0 0 48px;\n      }\n\n      .root-entity .entity-header-row {\n        position: static;\n        padding-right: 15px;\n      }\n\n      h3 {\n        font-size: 0.6em;\n        line-height: 0;\n        margin-bottom: 4px;\n        margin-top: 2em;\n      }\n\n      h2.id {\n        font-size: 0.5em;\n        margin-top: 1.25em;\n        font-weight: lighter;\n      }\n      .long {\n        overflow: scroll;\n        max-height: 10em;\n      }\n      .entity {\n        display: none;\n        position: fixed;\n        inset: 0;\n        width: 100%;\n        z-index: 3000;\n        padding: 2vh 3.5vw;\n        overflow: auto;\n        background: rgba(0, 0, 0, 0.45);\n      }\n      .entity:target {\n        display: block;\n      }\n\n      .entity-panel {\n        background: #fff;\n        min-height: 96vh;\n        max-width: 1800px;\n        margin: 0 auto;\n        overflow-x: hidden;\n        box-shadow: 0 10px 26px rgba(17, 17, 17, 0.14);\n      }\n\n      .entity a:not(.entity-close) {\n        text-decoration: underline dotted 2px;\n        line-height: 2em;\n        text-underline-offset: 5px;\n        color: #000;\n      }\n\n      .entity-grid {\n        margin: 0px auto;\n        display: flex;\n        flex-direction: column;\n        gap: 0px;\n        width: 100%;\n      }\n\n      /*  .roots {\n        margin-bottom: 100vh; /* Adds a whole screen of blank space \n    }\n        */\n\n      .entity:target {\n        display: block;\n      }\n\n      span.type {\n        padding: 0px 5px;\n        margin-right: 5px;\n        font-size: 0.6em;\n        font-weight: lighter;\n        display: inline-block;\n      }\n\n      span.type::after {\n        content: \"\\a\";\n        white-space: pre;\n      }\n\n      .entity-meta-row {\n        display: flex;\n        flex-wrap: wrap;\n        justify-content: center;\n        align-items: center;\n        gap: 8px;\n        margin-top: 8px;\n      }\n\n      .entity-identifier {\n        font-size: 0.55em;\n        font-weight: 400;\n        opacity: 0.9;\n      }\n\n      .entity-header-row span.type::after {\n        content: \"\";\n      }\n\n      span.info a {\n        text-decoration: none;\n        font-size: 0.9em;\n      }\n\n      .button-left,\n      .button-right {\n        margin-bottom: 10px;\n        padding: 2px 10px;\n        padding: 0;\n        cursor: pointer;\n        display: inline-flex;\n        align-items: center;\n        gap: 5px;\n      }\n\n      .button-left:hover,\n      .button-right:hover {\n        color: #4e4e4e;\n      }\n\n      .button-left a::before {\n        content: \"⏴\";\n        font-size: 1.2em;\n      }\n\n      .button-right a::after {\n        content: \"⏵\";\n        font-size: 1.2em;\n      }\n\n      .button-left a,\n      .button-right a {\n        text-decoration: underline dotted 2px;\n        line-height: 2em;\n        text-underline-offset: 5px;\n        transition: all 0.3s ease-in;\n        color: #000000;\n      }\n\n      .button-left a:hover,\n      .button-right a:hover {\n        color: #4e4e4e;\n      }\n\n      .property-grid {\n        margin: 0px auto;\n        display: flex;\n        flex-direction: column;\n        gap: 0px;\n\n        width: 60%;\n      }\n\n      .property-row {\n        display: flex;\n        justify-content: center;\n        align-items: center;\n        padding: 15px 50px;\n      }\n\n      .property-row a {\n        text-decoration: underline dotted 2px;\n        line-height: 2em;\n        text-underline-offset: 5px;\n        transition: all 0.3s ease-in;\n        color: #000000;\n      }\n\n      .entity-header-row {\n        width: 100%;\n        box-sizing: border-box;\n        padding: 15px;\n        padding-right: 72px;\n        padding-bottom: 25px;\n        background-color: rgb(0, 0, 0);\n        color: #fff;\n        font-size: 2em;\n        font-weight: bold;\n        text-align: center;\n        position: sticky;\n        top: 0;\n        z-index: 2;\n      }\n\n      .entity-header-row .entity-close {\n        position: absolute;\n        top: 12px;\n        right: 16px;\n        color: #111;\n        text-decoration: none;\n        font-size: 18px;\n        font-weight: 700;\n        line-height: 1;\n        border: 1px solid #aebbb5;\n        background: #fff;\n        border-radius: 999px;\n        width: 34px;\n        height: 34px;\n        display: inline-flex;\n        align-items: center;\n        justify-content: center;\n        padding: 0;\n        z-index: 5;\n      }\n\n      .entity-header-row .entity-close:hover {\n        background: #f2f2f2;\n        border-color: #8f9c96;\n      }\n\n      .entity-header-row .entity-close:focus-visible {\n        outline: 2px solid #111;\n        outline-offset: 2px;\n      }\n\n      .entity-header-row h2 {\n        align-items: center;\n        text-align: center;\n        line-height: 1.1em;\n        margin-bottom: 0px;\n        justify-content: center; /* Center horizontally */\n        font-size: 0.72em;\n      }\n\n      .entity-header-row .info {\n        text-decoration: none;\n        font-size: 0.75em;\n      }\n\n      .entity-header-row a {\n        color: #fff;\n        text-decoration: none;\n        font-size: 0.5em;\n        font-weight: bold;\n        line-height: 1.25;\n        margin-top: 0;\n        padding-top: 0;\n        text-decoration: underline dotted 2px;\n        text-underline-offset: 5px;\n      }\n\n      .entity-header-row p {\n        font-size: 0.6em;\n        display: inline;\n      }\n\n      .property-header-row {\n        display: flex;\n        justify-content: left; /* Center horizontally */\n        align-items: center;\n        text-align: center;\n        padding: 25px 50px;\n        margin-top: 20px;\n        border-radius: 10px 10px 0 0;\n        background-color: rgb(0, 0, 0);\n        color: #fff;\n        font-size: 1.5vw;\n        font-weight: bold;\n        text-transform: capitalize;\n      }\n      .property-row:nth-child(odd) {\n        background-color: #f9fbf9;\n      }\n\n      .property-row:nth-child(even) {\n        height: 20%;\n        background-color: #f0f0ee;\n      }\n\n      .property-row:last-child {\n        margin-bottom: 25px;\n      }\n\n      .property-name {\n        flex: 1;\n        font-weight: bold;\n      }\n      .property-name a {\n        color: #000000;\n        text-decoration: none;\n        transition: all 0.2s ease-in;\n        font-size: 1em;\n      }\n\n      .property-name a:hover {\n        color: #000000;\n      }\n\n      .property-value {\n        flex: 2;\n        gap: 5px;\n        align-items: left;\n      }\n\n      .section_head {\n        width: 100%;\n        display: flex;\n        padding: 5px 0px;\n        background-color: #6c6a6a;\n      }\n\n      .section_head h2 {\n        width: 60%;\n        margin: 0 auto;\n        font-size: 1.5em;\n        color: #fff;\n      }\n\n      .browse {\n        display: flex;\n        flex-direction: column;\n        width: 60%;\n        margin: 0 auto;\n        justify-content: center;\n        align-items: center;\n        margin-bottom: 20px;\n        margin-top: 10px;\n      }\n      .browse nav {\n        width: 100%;\n        padding-top: 10px;\n      }\n\n      .browse p {\n        display: inline;\n        margin-left: 5px;\n      }\n\n      .find_button {\n        background-color: #000000;\n        color: white !important;\n        padding: 14px 25px;\n        text-align: center;\n        border-radius: 4px;\n        text-decoration: none !important;\n        display: inline-block;\n        margin-left: 5px;\n      }\n\n      .centered-files {\n        display: flex;\n        justify-content: center;\n        align-items: center;\n        flex-direction: column;\n        width: 100vw;\n      }\n\n      .centered-files a {\n        display: block;\n        margin-top: 25px;\n        margin-bottom: 25px;\n      }\n\n      select {\n        all: unset;\n        max-width: 35%;\n        line-height: 1.5em;\n        padding: 0.5em 3.5em 0.5em 1em;\n        border-bottom: 1px solid #4e4e4e;\n        background-color: #f1f1f1;\n\n        /*This is the arrow */\n        background-image:\n          linear-gradient(45deg, transparent 50%, rgb(111, 111, 111) 50%),\n          linear-gradient(135deg, rgb(111, 111, 111) 50%, transparent 50%);\n        background-position:\n          calc(100% - 20px) calc(1em + 0px),\n          calc(100% - 15px) calc(1em + 0px),\n          100% 0;\n        background-size:\n          5px 5px,\n          5px 5px,\n          2.5em 2.5em;\n        background-repeat: no-repeat;\n      }\n\n      .drop-down {\n        display: none;\n        position: static;\n        top: 0;\n        width: 100%;\n        z-index: 1000;\n        padding: 0px;\n        scroll-margin-top: 600px;\n      }\n\n      .drop-down:target {\n        display: block;\n      }\n\n      .drop-down a {\n        text-decoration: underline dotted 2px;\n        line-height: 2em;\n        text-underline-offset: 5px;\n        color: #000;\n      }\n\n      /* Browse by type: a card like the property tables in the entity panels */\n      .type-list {\n        width: 100%;\n        margin-top: 20px;\n        background: #fff;\n        border-radius: 10px;\n        overflow: hidden;\n        box-shadow: 0 10px 26px rgba(17, 17, 17, 0.14);\n      }\n      .type-list h2 {\n        margin: 0;\n        padding: 25px 50px;\n        background-color: #000;\n        color: #fff;\n        font-size: 1.5vw;\n      }\n      .type-list-total {\n        font-weight: normal;\n      }\n      .type-list-filter {\n        display: flex;\n        align-items: center;\n        gap: 12px;\n        padding: 15px 50px;\n        background-color: #f0f0ee;\n        border-bottom: 1px solid #ddd;\n      }\n      .type-list-filter label {\n        font-weight: bold;\n      }\n      .type-list-filter input {\n        flex: 1;\n        font: inherit;\n        padding: 0.5em 1em;\n        border: none;\n        border-bottom: 1px solid #4e4e4e;\n        background-color: #fff;\n      }\n      .type-list .long {\n        max-height: 60vh;\n        overflow-y: auto;\n      }\n      .type-list .long > div,\n      .type-list .short > div {\n        padding: 8px 50px;\n      }\n      .type-list .long > div:nth-child(odd),\n      .type-list .short > div:nth-child(odd) {\n        background-color: #f9fbf9;\n      }\n      .type-list .long > div:nth-child(even),\n      .type-list .short > div:nth-child(even) {\n        background-color: #f0f0ee;\n      }\n\n      iframe {\n        background-color: #f5f5f5;\n        border: none;\n        padding: 35px;\n      }\n\n      .home-link {\n        font-size: 0.5em !important;\n      }\n\n      .home-link a {\n        font-weight: 100 !important;\n        font-size: 14px !important;\n      }\n      /*-- this is a test comment*/\n\n      /*.property-value button {\n    margin-bottom: 5px;\n    padding: 2px 10px;\n    border: none;\n    border-bottom: dotted 2px;\n    cursor: pointer;\n    transition: all .2s ease-in;\n    color: #000000;\n}\n\n.property-value button a {\n    text-decoration: none;\n    font-weight: bold;\n    color: #000000;\n}\n\n.property-value button a:hover {\n    color: #4e4e4e; \n} */\n    </style>\n\n    <script>\n      // Filter a long list as the user types. The input, the count and the list (.long) share a\n      // container: the nearest .filterable, or the input's parent.\n      function search(input) {\n        var scope = input.closest(\".filterable\") || input.parentNode;\n        var items = scope.querySelector(\".long\").children;\n        var filter = input.value.toUpperCase();\n        var found = 0;\n        for (var i = 0; i < items.length; i++) {\n          var match = (items[i].textContent || \"\").toUpperCase().indexOf(filter) > -1;\n          items[i].style.display = match ? \"\" : \"none\";\n          if (match) found++;\n        }\n        scope.querySelector(\".count\").innerText = `(${found} / ${items.length})`;\n      }\n\n      // The root data entity is the page itself; every other entity is an overlay (.entity, shown by\n      // :target). Closing an overlay goes back to whatever was underneath it (the root page, or a\n      // browse-by-type list), so the page keeps its place.\n      document.addEventListener(\"DOMContentLoaded\", function () {\n        var baseHash = \"\";\n        function overlayFor(hash) {\n          if (!hash || hash.length < 2) return null;\n          var el = document.getElementById(hash.slice(1));\n          return el && el.classList.contains(\"entity\") ? el : null;\n        }\n        function remember() {\n          if (!overlayFor(window.location.hash)) baseHash = window.location.hash;\n        }\n        function closeOverlay() {\n          // An id that isn't in the page clears :target without scrolling\n          window.location.hash = baseHash || \"#_\";\n        }\n        remember();\n        window.addEventListener(\"hashchange\", remember);\n\n        document.querySelectorAll(\".entity\").forEach(function (overlay) {\n          overlay.addEventListener(\"click\", function (event) {\n            if (event.target.closest(\".entity-close\")) {\n              event.preventDefault();\n              closeOverlay();\n            } else if (!event.target.closest(\".entity-panel\")) {\n              closeOverlay();\n            }\n          });\n        });\n        document.addEventListener(\"keydown\", function (event) {\n          if (event.key === \"Escape\" && overlayFor(window.location.hash)) closeOverlay();\n        });\n      });\n    </script>\n  </head>\n\n  <body>";
+output += "\n    </title>\n    <style>\n      *,\n      *::before,\n      *::after {\n        box-sizing: border-box;\n      }\n\n      body {\n        font-family: Arial, Helvetica, sans-serif;\n        font-size: 1vw;\n        margin: 0;\n        background: #f5f5f5;\n      }\n\n      .landing-shell {\n        min-height: 100vh;\n        padding: 0 0 48px;\n      }\n\n      .root-entity .entity-header-row {\n        position: static;\n        padding-right: 15px;\n      }\n\n      h3 {\n        font-size: 0.6em;\n        line-height: 0;\n        margin-bottom: 4px;\n        margin-top: 2em;\n      }\n\n      h2.id {\n        font-size: 0.5em;\n        margin-top: 1.25em;\n        font-weight: lighter;\n      }\n      .long {\n        overflow: scroll;\n        max-height: 10em;\n      }\n      .entity {\n        display: none;\n        position: fixed;\n        inset: 0;\n        width: 100%;\n        z-index: 3000;\n        padding: 2vh 3.5vw;\n        overflow: auto;\n        background: rgba(0, 0, 0, 0.45);\n      }\n      .entity:target {\n        display: block;\n      }\n\n      .entity-panel {\n        background: #fff;\n        min-height: 96vh;\n        max-width: 1800px;\n        margin: 0 auto;\n        overflow-x: hidden;\n        box-shadow: 0 10px 26px rgba(17, 17, 17, 0.14);\n      }\n\n      .entity a:not(.entity-close) {\n        text-decoration: underline dotted 2px;\n        line-height: 2em;\n        text-underline-offset: 5px;\n        color: #000;\n      }\n\n      .entity-grid {\n        margin: 0px auto;\n        display: flex;\n        flex-direction: column;\n        gap: 0px;\n        width: 100%;\n      }\n\n      /*  .roots {\n        margin-bottom: 100vh; /* Adds a whole screen of blank space \n    }\n        */\n\n      .entity:target {\n        display: block;\n      }\n\n      span.type {\n        padding: 0px 5px;\n        margin-right: 5px;\n        font-size: 0.6em;\n        font-weight: lighter;\n        display: inline-block;\n      }\n\n      span.type::after {\n        content: \"\\a\";\n        white-space: pre;\n      }\n\n      .entity-meta-row {\n        display: flex;\n        flex-wrap: wrap;\n        justify-content: center;\n        align-items: center;\n        gap: 8px;\n        margin-top: 8px;\n      }\n\n      .entity-identifier {\n        font-size: 0.55em;\n        font-weight: 400;\n        opacity: 0.9;\n      }\n\n      .entity-header-row span.type::after {\n        content: \"\";\n      }\n\n      span.info a {\n        text-decoration: none;\n        font-size: 0.9em;\n      }\n\n      .button-left,\n      .button-right {\n        margin-bottom: 10px;\n        padding: 2px 10px;\n        padding: 0;\n        cursor: pointer;\n        display: inline-flex;\n        align-items: center;\n        gap: 5px;\n      }\n\n      .button-left:hover,\n      .button-right:hover {\n        color: #4e4e4e;\n      }\n\n      .button-left a::before {\n        content: \"⏴\";\n        font-size: 1.2em;\n      }\n\n      .button-right a::after {\n        content: \"⏵\";\n        font-size: 1.2em;\n      }\n\n      .button-left a,\n      .button-right a {\n        text-decoration: underline dotted 2px;\n        line-height: 2em;\n        text-underline-offset: 5px;\n        transition: all 0.3s ease-in;\n        color: #000000;\n      }\n\n      .button-left a:hover,\n      .button-right a:hover {\n        color: #4e4e4e;\n      }\n\n      .property-grid {\n        margin: 0px auto;\n        display: flex;\n        flex-direction: column;\n        gap: 0px;\n\n        width: 60%;\n      }\n\n      .property-row {\n        display: flex;\n        justify-content: center;\n        align-items: center;\n        padding: 15px 50px;\n      }\n\n      .property-row a {\n        text-decoration: underline dotted 2px;\n        line-height: 2em;\n        text-underline-offset: 5px;\n        transition: all 0.3s ease-in;\n        color: #000000;\n      }\n\n      .entity-header-row {\n        width: 100%;\n        box-sizing: border-box;\n        padding: 15px;\n        padding-right: 72px;\n        padding-bottom: 25px;\n        background-color: rgb(0, 0, 0);\n        color: #fff;\n        font-size: 2em;\n        font-weight: bold;\n        text-align: center;\n        position: sticky;\n        top: 0;\n        z-index: 2;\n      }\n\n      .entity-header-row .entity-close {\n        position: absolute;\n        top: 12px;\n        right: 16px;\n        color: #111;\n        text-decoration: none;\n        font-size: 18px;\n        font-weight: 700;\n        line-height: 1;\n        border: 1px solid #aebbb5;\n        background: #fff;\n        border-radius: 999px;\n        width: 34px;\n        height: 34px;\n        display: inline-flex;\n        align-items: center;\n        justify-content: center;\n        padding: 0;\n        z-index: 5;\n      }\n\n      .entity-header-row .entity-close:hover {\n        background: #f2f2f2;\n        border-color: #8f9c96;\n      }\n\n      .entity-header-row .entity-close:focus-visible {\n        outline: 2px solid #111;\n        outline-offset: 2px;\n      }\n\n      .entity-header-row h2 {\n        align-items: center;\n        text-align: center;\n        line-height: 1.1em;\n        margin-bottom: 0px;\n        justify-content: center; /* Center horizontally */\n        font-size: 0.72em;\n      }\n\n      .entity-header-row .info {\n        text-decoration: none;\n        font-size: 0.75em;\n      }\n\n      .entity-header-row a {\n        color: #fff;\n        text-decoration: none;\n        font-size: 0.5em;\n        font-weight: bold;\n        line-height: 1.25;\n        margin-top: 0;\n        padding-top: 0;\n        text-decoration: underline dotted 2px;\n        text-underline-offset: 5px;\n      }\n\n      .entity-header-row p {\n        font-size: 0.6em;\n        display: inline;\n      }\n\n      .property-header-row {\n        display: flex;\n        justify-content: left; /* Center horizontally */\n        align-items: center;\n        text-align: center;\n        padding: 25px 50px;\n        margin-top: 20px;\n        border-radius: 10px 10px 0 0;\n        background-color: rgb(0, 0, 0);\n        color: #fff;\n        font-size: 1.5vw;\n        font-weight: bold;\n        text-transform: capitalize;\n      }\n      .property-row:nth-child(odd) {\n        background-color: #f9fbf9;\n      }\n\n      .property-row:nth-child(even) {\n        height: 20%;\n        background-color: #f0f0ee;\n      }\n\n      .property-row:last-child {\n        margin-bottom: 25px;\n      }\n\n      .property-name {\n        flex: 1;\n        font-weight: bold;\n      }\n      .property-name a {\n        color: #000000;\n        text-decoration: none;\n        transition: all 0.2s ease-in;\n        font-size: 1em;\n      }\n\n      .property-name a:hover {\n        color: #000000;\n      }\n\n      .property-value {\n        flex: 2;\n        gap: 5px;\n        align-items: left;\n      }\n\n      .section_head {\n        width: 100%;\n        display: flex;\n        padding: 5px 0px;\n        background-color: #6c6a6a;\n      }\n\n      .section_head h2 {\n        width: 60%;\n        margin: 0 auto;\n        font-size: 1.5em;\n        color: #fff;\n      }\n\n      .browse {\n        display: flex;\n        flex-direction: column;\n        width: 60%;\n        margin: 0 auto;\n        justify-content: center;\n        align-items: center;\n        margin-bottom: 20px;\n        margin-top: 10px;\n      }\n      .browse nav {\n        width: 100%;\n        padding-top: 10px;\n      }\n\n      .browse p {\n        display: inline;\n        margin: 0.5em 0 0 5px;\n      }\n\n      .find_button {\n        background-color: #000000;\n        color: white !important;\n        padding: 14px 25px;\n        text-align: center;\n        border-radius: 4px;\n        text-decoration: none !important;\n        display: inline-block;\n        margin-left: 5px;\n      }\n\n      .centered-files {\n        display: flex;\n        justify-content: center;\n        align-items: center;\n        flex-direction: column;\n        width: 100vw;\n      }\n\n      .centered-files a {\n        display: block;\n        margin-top: 25px;\n        margin-bottom: 25px;\n      }\n\n      select {\n        all: unset;\n        max-width: 35%;\n        line-height: 1.5em;\n        padding: 0.5em 3.5em 0.5em 1em;\n        border-bottom: 1px solid #4e4e4e;\n        background-color: #f1f1f1;\n\n        /*This is the arrow */\n        background-image:\n          linear-gradient(45deg, transparent 50%, rgb(111, 111, 111) 50%),\n          linear-gradient(135deg, rgb(111, 111, 111) 50%, transparent 50%);\n        background-position:\n          calc(100% - 20px) calc(1em + 0px),\n          calc(100% - 15px) calc(1em + 0px),\n          100% 0;\n        background-size:\n          5px 5px,\n          5px 5px,\n          2.5em 2.5em;\n        background-repeat: no-repeat;\n      }\n\n      .drop-down {\n        display: none;\n        position: static;\n        top: 0;\n        width: 100%;\n        z-index: 1000;\n        padding: 0px;\n        scroll-margin-top: 600px;\n      }\n\n      .drop-down:target {\n        display: block;\n      }\n\n      .drop-down a {\n        text-decoration: underline dotted 2px;\n        line-height: 2em;\n        text-underline-offset: 5px;\n        color: #000;\n      }\n\n      /* Browse by type: a card like the property tables in the entity panels */\n      .type-list {\n        width: 100%;\n        margin-top: 20px;\n        background: #fff;\n        border-radius: 10px;\n        overflow: hidden;\n        box-shadow: 0 10px 26px rgba(17, 17, 17, 0.14);\n      }\n      .type-list h2 {\n        margin: 0;\n        padding: 25px 50px;\n        background-color: #000;\n        color: #fff;\n        font-size: 1.5vw;\n      }\n      .type-list-total {\n        font-weight: normal;\n      }\n      .type-list h2 {\n        position: relative;\n        padding-right: 72px;\n      }\n      .type-list .type-list-close {\n        position: absolute;\n        top: 50%;\n        right: 16px;\n        transform: translateY(-50%);\n        width: 34px;\n        height: 34px;\n        display: inline-flex;\n        align-items: center;\n        justify-content: center;\n        border-radius: 999px;\n        border: 1px solid #aebbb5;\n        background: #fff;\n        color: #111;\n        font-size: 18px;\n        line-height: 1;\n        text-decoration: none;\n      }\n      .type-list .type-list-close:hover {\n        background: #f2f2f2;\n      }\n\n      /* Browse by type: a disclosure of links, which works without scripting */\n      .nav {\n        display: flex;\n        flex-wrap: wrap;\n        justify-content: center;\n        align-items: flex-start;\n        gap: 8px;\n      }\n      .type-nav {\n        display: inline-block;\n        min-width: 16em;\n        text-align: left;\n      }\n      .type-nav summary {\n        cursor: pointer;\n        list-style: none;\n        line-height: 1.5em;\n        padding: 0.5em 3.5em 0.5em 1em;\n        border-bottom: 1px solid #4e4e4e;\n        background-color: #f1f1f1;\n        position: relative;\n      }\n      .type-nav summary::-webkit-details-marker {\n        display: none;\n      }\n      .type-nav summary::after {\n        content: \"▾\";\n        position: absolute;\n        right: 1em;\n        color: #6f6f6f;\n      }\n      .type-nav[open] summary::after {\n        content: \"▴\";\n      }\n      .type-nav ul {\n        list-style: none;\n        margin: 0;\n        padding: 6px 0;\n        background: #fff;\n        box-shadow: 0 6px 16px rgba(17, 17, 17, 0.14);\n        max-height: 50vh;\n        overflow-y: auto;\n      }\n      .type-nav li a {\n        display: block;\n        padding: 4px 1em;\n        color: #000;\n        text-decoration: none;\n      }\n      .type-nav li a:hover {\n        background: #f0f0ee;\n      }\n      .type-nav-count {\n        color: #6f6f6f;\n      }\n      .type-list-filter {\n        display: flex;\n        align-items: center;\n        gap: 12px;\n        padding: 15px 50px;\n        background-color: #f0f0ee;\n        border-bottom: 1px solid #ddd;\n      }\n      .type-list-filter label {\n        font-weight: bold;\n      }\n      .type-list-filter input {\n        flex: 1;\n        font: inherit;\n        padding: 0.5em 1em;\n        border: none;\n        border-bottom: 1px solid #4e4e4e;\n        background-color: #fff;\n      }\n      .type-list .long {\n        max-height: 60vh;\n        overflow-y: auto;\n      }\n      .type-list .long > div,\n      .type-list .short > div {\n        padding: 8px 50px;\n      }\n      .type-list .long > div:nth-child(odd),\n      .type-list .short > div:nth-child(odd) {\n        background-color: #f9fbf9;\n      }\n      .type-list .long > div:nth-child(even),\n      .type-list .short > div:nth-child(even) {\n        background-color: #f0f0ee;\n      }\n\n      iframe {\n        background-color: #f5f5f5;\n        border: none;\n        padding: 35px;\n      }\n\n      .home-link {\n        font-size: 0.5em !important;\n      }\n\n      .home-link a {\n        font-weight: 100 !important;\n        font-size: 14px !important;\n      }\n      /*-- this is a test comment*/\n\n      /*.property-value button {\n    margin-bottom: 5px;\n    padding: 2px 10px;\n    border: none;\n    border-bottom: dotted 2px;\n    cursor: pointer;\n    transition: all .2s ease-in;\n    color: #000000;\n}\n\n.property-value button a {\n    text-decoration: none;\n    font-weight: bold;\n    color: #000000;\n}\n\n.property-value button a:hover {\n    color: #4e4e4e; \n} */\n    </style>\n\n    <script>\n      // Filter a long list as the user types. The input, the count and the list (.long) share a\n      // container: the nearest .filterable, or the input's parent.\n      function search(input) {\n        var scope = input.closest(\".filterable\") || input.parentNode;\n        var items = scope.querySelector(\".long\").children;\n        var filter = input.value.toUpperCase();\n        var found = 0;\n        for (var i = 0; i < items.length; i++) {\n          var match = (items[i].textContent || \"\").toUpperCase().indexOf(filter) > -1;\n          items[i].style.display = match ? \"\" : \"none\";\n          if (match) found++;\n        }\n        scope.querySelector(\".count\").innerText = `(${found} / ${items.length})`;\n      }\n\n      // The root data entity is the page itself; every other entity is an overlay (.entity, shown by\n      // :target). Closing an overlay goes back to whatever was underneath it (the root page, or a\n      // browse-by-type list), so the page keeps its place.\n      document.addEventListener(\"DOMContentLoaded\", function () {\n        var baseHash = \"\";\n        function overlayFor(hash) {\n          if (!hash || hash.length < 2) return null;\n          var el = document.getElementById(hash.slice(1));\n          return el && el.classList.contains(\"entity\") ? el : null;\n        }\n        function remember() {\n          if (!overlayFor(window.location.hash)) baseHash = window.location.hash;\n        }\n        function closeOverlay() {\n          // An id that isn't in the page clears :target without scrolling\n          window.location.hash = baseHash || \"#_\";\n        }\n        remember();\n        window.addEventListener(\"hashchange\", remember);\n\n        document.querySelectorAll(\".entity\").forEach(function (overlay) {\n          overlay.addEventListener(\"click\", function (event) {\n            if (event.target.closest(\".entity-close\")) {\n              event.preventDefault();\n              closeOverlay();\n            } else if (!event.target.closest(\".entity-panel\")) {\n              closeOverlay();\n            }\n          });\n        });\n        document.addEventListener(\"keydown\", function (event) {\n          if (event.key === \"Escape\" && overlayFor(window.location.hash)) closeOverlay();\n        });\n      });\n    </script>\n    <!-- Everything works without scripting except filtering long lists: hide the filter boxes then -->\n    <noscript>\n      <style>\n        .type-list-filter,\n        .property-value > input,\n        .property-value > .count {\n          display: none;\n        }\n      </style>\n    </noscript>\n  </head>\n\n  <body>";
 var macro_t_1 = runtime.makeMacro(
 ["url"], 
 [], 
@@ -55,7 +55,7 @@ frame.set("propData", l_propData);
 var t_4 = "";t_4 += "\n      ";
 t_4 += runtime.suppressValue(env.getFilter("replace").call(context, runtime.memberLookup((l_propData),"label"),/.*:/,""), env.opts.autoescape);
 t_4 += "\n      ";
-t_4 += runtime.suppressValue((lineno = 594, colno = 17, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "infoLink"), "infoLink", context, [runtime.memberLookup((l_propData),"url")])), env.opts.autoescape);
+t_4 += runtime.suppressValue((lineno = 685, colno = 17, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "infoLink"), "infoLink", context, [runtime.memberLookup((l_propData),"url")])), env.opts.autoescape);
 ;
 frame = callerFrame;
 return new runtime.SafeString(t_4);
@@ -105,7 +105,7 @@ frame.set("caller", kwargs.caller); }
 frame.set("prop", l_prop);
 frame.set("propData", l_propData);
 var t_8 = "";t_8 += "\n      <div class=\"property-row\">\n        <div class=\"property-name\">";
-t_8 += runtime.suppressValue((lineno = 610, colno = 49, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "diplayLabel"), "diplayLabel", context, [l_propData])), env.opts.autoescape);
+t_8 += runtime.suppressValue((lineno = 701, colno = 49, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "diplayLabel"), "diplayLabel", context, [l_propData])), env.opts.autoescape);
 t_8 += "</div>\n        <div class=\"property-value\">";
 var t_9;
 t_9 = runtime.memberLookup((runtime.memberLookup((l_propData),"fwd")),"length") + runtime.memberLookup((runtime.memberLookup((l_propData),"rev")),"length") > 9;
@@ -253,7 +253,7 @@ frame = new runtime.Frame();
 kwargs = kwargs || {};
 if (Object.prototype.hasOwnProperty.call(kwargs, "caller")) {
 frame.set("caller", kwargs.caller); }
-var t_19 = "";t_19 += "\n      <select onchange=\"location.href=this.value\">\n        <option value=\"disabled selected\">Select a type</option>";
+var t_19 = "";t_19 += "\n      <details class=\"type-nav\">\n        <summary>Select a type</summary>\n        <ul>";
 frame = frame.push();
 var t_22 = runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"types");
 if(t_22) {t_22 = runtime.fromIterator(t_22);
@@ -273,11 +273,13 @@ frame.set("loop.first", t_20 === 0);
 frame.set("loop.last", t_20 === t_21 - 1);
 frame.set("loop.length", t_21);
 if(t_23 != "File") {
-t_19 += "\n            <option value=\"#types_";
+t_19 += "\n              <li><a href=\"#types_";
 t_19 += runtime.suppressValue(t_23, env.opts.autoescape);
 t_19 += "\">";
 t_19 += runtime.suppressValue(t_23, env.opts.autoescape);
-t_19 += "</option>";
+t_19 += " <span class=\"type-nav-count\">(";
+t_19 += runtime.suppressValue(runtime.memberLookup((t_24),"length"), env.opts.autoescape);
+t_19 += ")</span></a></li>";
 ;
 }
 ;
@@ -298,11 +300,13 @@ frame.set("loop.first", t_20 === 0);
 frame.set("loop.last", t_20 === t_21 - 1);
 frame.set("loop.length", t_21);
 if(t_25 != "File") {
-t_19 += "\n            <option value=\"#types_";
+t_19 += "\n              <li><a href=\"#types_";
 t_19 += runtime.suppressValue(t_25, env.opts.autoescape);
 t_19 += "\">";
 t_19 += runtime.suppressValue(t_25, env.opts.autoescape);
-t_19 += "</option>";
+t_19 += " <span class=\"type-nav-count\">(";
+t_19 += runtime.suppressValue(runtime.memberLookup((t_26),"length"), env.opts.autoescape);
+t_19 += ")</span></a></li>";
 ;
 }
 ;
@@ -310,7 +314,7 @@ t_19 += "</option>";
 }
 }
 frame = frame.pop();
-t_19 += "\n      </select>";
+t_19 += "\n        </ul>\n      </details>";
 ;
 frame = callerFrame;
 return new runtime.SafeString(t_19);
@@ -327,7 +331,7 @@ kwargs = kwargs || {};
 if (Object.prototype.hasOwnProperty.call(kwargs, "caller")) {
 frame.set("caller", kwargs.caller); }
 var t_28 = "";t_28 += "\n      <div class=\"nav\">\n        <p>Browse by type of entity:</p>\n        ";
-t_28 += runtime.suppressValue((lineno = 689, colno = 18, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "typeNav"), "typeNav", context, [])), env.opts.autoescape);
+t_28 += runtime.suppressValue((lineno = 782, colno = 18, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "typeNav"), "typeNav", context, [])), env.opts.autoescape);
 if(runtime.memberLookup((runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"types")),"File")) {
 t_28 += "\n          <a href=\"#types_File\" class=\"find_button\">Files in this crate</a>";
 ;
@@ -379,7 +383,7 @@ t_32 += runtime.suppressValue(l_type, env.opts.autoescape);
 t_32 += "\" class=\"type\"></a>-->\n      ";
 t_32 += runtime.suppressValue(env.getFilter("replace").call(context, l_type,/.*:/), env.opts.autoescape);
 t_32 += "\n      ";
-t_32 += runtime.suppressValue((lineno = 726, colno = 17, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "infoLink"), "infoLink", context, [runtime.memberLookup((runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"typeUrls")),l_type)])), env.opts.autoescape);
+t_32 += runtime.suppressValue((lineno = 819, colno = 17, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "infoLink"), "infoLink", context, [runtime.memberLookup((runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"typeUrls")),l_type)])), env.opts.autoescape);
 ;
 frame = callerFrame;
 return new runtime.SafeString(t_32);
@@ -461,7 +465,7 @@ t_36 += "\" title=\"Close\">×</a>";
 ;
 }
 if(l_class == "entity") {
-t_36 += runtime.suppressValue((lineno = 747, colno = 45, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "root"), "root", context, [])), env.opts.autoescape);
+t_36 += runtime.suppressValue((lineno = 840, colno = 45, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "root"), "root", context, [])), env.opts.autoescape);
 ;
 }
 t_36 += "\n          <h2>";
@@ -492,7 +496,7 @@ frame.set("loop.first", t_39 === 0);
 frame.set("loop.last", t_39 === t_40 - 1);
 frame.set("loop.length", t_40);
 t_36 += "\n              <span class=\"type\">";
-t_36 += runtime.suppressValue((lineno = 758, colno = 44, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "showType"), "showType", context, [t_42])), env.opts.autoescape);
+t_36 += runtime.suppressValue((lineno = 851, colno = 44, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "showType"), "showType", context, [t_42])), env.opts.autoescape);
 t_36 += "</span\n              >";
 if(!runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "loop")),"last")) {
 t_36 += "<p>|</p>";
@@ -506,7 +510,7 @@ t_36 += "\n            <span class=\"entity-identifier\">ID: ";
 t_36 += runtime.suppressValue(runtime.memberLookup((l_item),"id"), env.opts.autoescape);
 t_36 += "</span>\n          </div>\n        </div>";
 if(l_class == "root-entity") {
-t_36 += runtime.suppressValue((lineno = 764, colno = 49, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "browse"), "browse", context, [])), env.opts.autoescape);
+t_36 += runtime.suppressValue((lineno = 857, colno = 49, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "browse"), "browse", context, [])), env.opts.autoescape);
 ;
 }
 t_36 += "\n\n        <!--Section for files if they are avails-->";
@@ -564,37 +568,37 @@ context.setVariable("pdfRegex", t_48);
 if(frame.topLevel) {
 context.addExport("pdfRegex", t_48);
 }
-if((lineno = 775, colno = 33, runtime.callWrap(runtime.memberLookup((runtime.memberLookup((l_item),"type")),"includes"), "item[\"type\"][\"includes\"]", context, ["File"]))) {
+if((lineno = 868, colno = 33, runtime.callWrap(runtime.memberLookup((runtime.memberLookup((l_item),"type")),"includes"), "item[\"type\"][\"includes\"]", context, ["File"]))) {
 t_36 += "\n          <div class=\"centered-files\">";
-if((lineno = 777, colno = 33, runtime.callWrap(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "htmlRegex")),"test"), "htmlRegex[\"test\"]", context, [runtime.memberLookup((l_item),"id")]))) {
+if((lineno = 870, colno = 33, runtime.callWrap(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "htmlRegex")),"test"), "htmlRegex[\"test\"]", context, [runtime.memberLookup((l_item),"id")]))) {
 t_36 += "\n              <!-- TODO: fix these width=\"80%\"s, they are not valid -->\n              <iframe\n                src=\"";
 t_36 += runtime.suppressValue(runtime.memberLookup((l_item),"id"), env.opts.autoescape);
 t_36 += "\"\n                type=\"text/plain\"\n                width=\"80%\"\n                height=\"500\"\n                loading=\"lazy\"\n              ></iframe>\n            ";
 ;
 }
 else {
-if((lineno = 786, colno = 35, runtime.callWrap(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "audioRegex")),"test"), "audioRegex[\"test\"]", context, [runtime.memberLookup((l_item),"id")]))) {
+if((lineno = 879, colno = 35, runtime.callWrap(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "audioRegex")),"test"), "audioRegex[\"test\"]", context, [runtime.memberLookup((l_item),"id")]))) {
 t_36 += "\n              <audio controls width=\"80%\">\n                <source src=\"";
 t_36 += runtime.suppressValue(runtime.memberLookup((l_item),"id"), env.opts.autoescape);
 t_36 += "\" />\n              </audio>\n            ";
 ;
 }
 else {
-if((lineno = 790, colno = 33, runtime.callWrap(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "vidRegex")),"test"), "vidRegex[\"test\"]", context, [runtime.memberLookup((l_item),"id")]))) {
+if((lineno = 883, colno = 33, runtime.callWrap(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "vidRegex")),"test"), "vidRegex[\"test\"]", context, [runtime.memberLookup((l_item),"id")]))) {
 t_36 += "\n              <video io controls>\n                <source src=\"";
 t_36 += runtime.suppressValue(runtime.memberLookup((l_item),"id"), env.opts.autoescape);
 t_36 += "\" />\n              </video>\n            ";
 ;
 }
 else {
-if((lineno = 794, colno = 33, runtime.callWrap(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "imgRegex")),"test"), "imgRegex[\"test\"]", context, [runtime.memberLookup((l_item),"id")]))) {
+if((lineno = 887, colno = 33, runtime.callWrap(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "imgRegex")),"test"), "imgRegex[\"test\"]", context, [runtime.memberLookup((l_item),"id")]))) {
 t_36 += "\n              <img\n                width=\"80%\"\n                style=\"object-fit: contain\"\n                src=\"";
 t_36 += runtime.suppressValue(runtime.memberLookup((l_item),"id"), env.opts.autoescape);
 t_36 += "\"\n                loading=\"lazy\"\n              />\n            ";
 ;
 }
 else {
-if((lineno = 801, colno = 32, runtime.callWrap(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "mdRegex")),"test"), "mdRegex[\"test\"]", context, [runtime.memberLookup((l_item),"id")]))) {
+if((lineno = 894, colno = 32, runtime.callWrap(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "mdRegex")),"test"), "mdRegex[\"test\"]", context, [runtime.memberLookup((l_item),"id")]))) {
 if(runtime.memberLookup((l_item),"content")) {
 t_36 += "\n                ";
 t_36 += runtime.suppressValue(env.getFilter("safe").call(context, env.getFilter("renderMarkdown").call(context, runtime.memberLookup((l_item),"content"))), env.opts.autoescape);
@@ -610,7 +614,7 @@ t_36 += "\n            ";
 ;
 }
 else {
-if((lineno = 807, colno = 33, runtime.callWrap(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "pdfRegex")),"test"), "pdfRegex[\"test\"]", context, [runtime.memberLookup((l_item),"id")]))) {
+if((lineno = 900, colno = 33, runtime.callWrap(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "pdfRegex")),"test"), "pdfRegex[\"test\"]", context, [runtime.memberLookup((l_item),"id")]))) {
 t_36 += "\n              <!--          <iframe   src=\"";
 t_36 += runtime.suppressValue(runtime.memberLookup((l_item),"id"), env.opts.autoescape);
 t_36 += "\" type=\"application/pdf\" width=\"100%\" height=\"600px\" loading=\"lazy\" />-->";
@@ -725,7 +729,7 @@ frame.set("loop.last", t_61 === t_62 - 1);
 frame.set("loop.length", t_62);
 if(runtime.memberLookup((runtime.memberLookup((l_item),"props")),t_64)) {
 t_36 += "\n                ";
-t_36 += runtime.suppressValue((lineno = 829, colno = 30, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "displayProp"), "displayProp", context, [t_64,runtime.memberLookup((runtime.memberLookup((l_item),"props")),t_64)])), env.opts.autoescape);
+t_36 += runtime.suppressValue((lineno = 922, colno = 30, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "displayProp"), "displayProp", context, [t_64,runtime.memberLookup((runtime.memberLookup((l_item),"props")),t_64)])), env.opts.autoescape);
 ;
 }
 ;
@@ -833,7 +837,7 @@ frame.set("loop.last", t_75 === t_76 - 1);
 frame.set("loop.length", t_76);
 if(!runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "seenProps")),t_78)) {
 t_36 += "\n              ";
-t_36 += runtime.suppressValue((lineno = 847, colno = 28, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "displayProp"), "displayProp", context, [t_78,runtime.memberLookup((runtime.memberLookup((l_item),"props")),t_78)])), env.opts.autoescape);
+t_36 += runtime.suppressValue((lineno = 940, colno = 28, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "displayProp"), "displayProp", context, [t_78,runtime.memberLookup((runtime.memberLookup((l_item),"props")),t_78)])), env.opts.autoescape);
 ;
 }
 ;
@@ -855,7 +859,7 @@ frame.set("loop.last", t_75 === t_76 - 1);
 frame.set("loop.length", t_76);
 if(!runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "seenProps")),t_80)) {
 t_36 += "\n              ";
-t_36 += runtime.suppressValue((lineno = 847, colno = 28, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "displayProp"), "displayProp", context, [t_80,runtime.memberLookup((runtime.memberLookup((l_item),"props")),t_80)])), env.opts.autoescape);
+t_36 += runtime.suppressValue((lineno = 940, colno = 28, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "displayProp"), "displayProp", context, [t_80,runtime.memberLookup((runtime.memberLookup((l_item),"props")),t_80)])), env.opts.autoescape);
 ;
 }
 ;
@@ -880,7 +884,7 @@ kwargs = kwargs || {};
 if (Object.prototype.hasOwnProperty.call(kwargs, "caller")) {
 frame.set("caller", kwargs.caller); }
 var t_83 = "";t_83 += "\n      <section class=\"browse\">\n        ";
-t_83 += runtime.suppressValue((lineno = 858, colno = 19, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "crateNav"), "crateNav", context, [])), env.opts.autoescape);
+t_83 += runtime.suppressValue((lineno = 951, colno = 19, runtime.callWrap(runtime.contextOrFrameLookup(context, frame, "crateNav"), "crateNav", context, [])), env.opts.autoescape);
 frame = frame.push();
 var t_86 = runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"types");
 if(t_86) {t_86 = runtime.fromIterator(t_86);
@@ -901,11 +905,11 @@ frame.set("loop.last", t_84 === t_85 - 1);
 frame.set("loop.length", t_85);
 t_83 += "\n          <div id=\"types_";
 t_83 += runtime.suppressValue(t_87, env.opts.autoescape);
-t_83 += "\" class=\"drop-down\">\n            <div class=\"type-list filterable\">\n              <h2>";
+t_83 += "\" class=\"drop-down\">\n            <div class=\"type-list filterable\">\n              <h2>\n                ";
 t_83 += runtime.suppressValue(t_87, env.opts.autoescape);
 t_83 += " <span class=\"type-list-total\">(";
 t_83 += runtime.suppressValue(runtime.memberLookup((t_88),"length"), env.opts.autoescape);
-t_83 += ")</span></h2>";
+t_83 += ")</span>\n                <a class=\"type-list-close\" href=\"#_\" title=\"Close\">×</a>\n              </h2>";
 var t_89;
 t_89 = runtime.memberLookup((t_88),"length") > 9;
 frame.set("isLong", t_89, true);
@@ -985,11 +989,11 @@ frame.set("loop.last", t_84 === t_85 - 1);
 frame.set("loop.length", t_85);
 t_83 += "\n          <div id=\"types_";
 t_83 += runtime.suppressValue(t_94, env.opts.autoescape);
-t_83 += "\" class=\"drop-down\">\n            <div class=\"type-list filterable\">\n              <h2>";
+t_83 += "\" class=\"drop-down\">\n            <div class=\"type-list filterable\">\n              <h2>\n                ";
 t_83 += runtime.suppressValue(t_94, env.opts.autoescape);
 t_83 += " <span class=\"type-list-total\">(";
 t_83 += runtime.suppressValue(runtime.memberLookup((t_95),"length"), env.opts.autoescape);
-t_83 += ")</span></h2>";
+t_83 += ")</span>\n                <a class=\"type-list-close\" href=\"#_\" title=\"Close\">×</a>\n              </h2>";
 var t_96;
 t_96 = runtime.memberLookup((t_95),"length") > 9;
 frame.set("isLong", t_96, true);
@@ -1063,7 +1067,7 @@ return new runtime.SafeString(t_83);
 context.addExport("browse");
 context.setVariable("browse", macro_t_82);
 output += "\n\n    <div id=\"__home__\" class=\"landing-shell\">\n      ";
-output += runtime.suppressValue((lineno = 895, colno = 16, runtime.callWrap(macro_t_35, "display", context, [runtime.memberLookup((runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"ids")),runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"entryPoint")),"root-entity",runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"entryPoint")])), env.opts.autoescape);
+output += runtime.suppressValue((lineno = 991, colno = 16, runtime.callWrap(macro_t_35, "display", context, [runtime.memberLookup((runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"ids")),runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"entryPoint")),"root-entity",runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"entryPoint")])), env.opts.autoescape);
 output += "\n    </div>";
 frame = frame.push();
 var t_103 = runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"ids");
@@ -1085,7 +1089,7 @@ frame.set("loop.last", t_101 === t_102 - 1);
 frame.set("loop.length", t_102);
 if(t_104 != runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"entryPoint")) {
 output += "\n        ";
-output += runtime.suppressValue((lineno = 900, colno = 18, runtime.callWrap(macro_t_35, "display", context, [t_105,"entity",t_104,runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"entryPoint")])), env.opts.autoescape);
+output += runtime.suppressValue((lineno = 996, colno = 18, runtime.callWrap(macro_t_35, "display", context, [t_105,"entity",t_104,runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"entryPoint")])), env.opts.autoescape);
 ;
 }
 ;
@@ -1107,7 +1111,7 @@ frame.set("loop.last", t_101 === t_102 - 1);
 frame.set("loop.length", t_102);
 if(t_106 != runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"entryPoint")) {
 output += "\n        ";
-output += runtime.suppressValue((lineno = 900, colno = 18, runtime.callWrap(macro_t_35, "display", context, [t_107,"entity",t_106,runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"entryPoint")])), env.opts.autoescape);
+output += runtime.suppressValue((lineno = 996, colno = 18, runtime.callWrap(macro_t_35, "display", context, [t_107,"entity",t_106,runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "data")),"entryPoint")])), env.opts.autoescape);
 ;
 }
 ;
