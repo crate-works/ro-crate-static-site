@@ -7,6 +7,12 @@
       {{ data.ids[data.entryPoint].props["http://schema.org/name"].fwd[0].value if data.ids[data.entryPoint].props["http://schema.org/name"] }}
     </title>
     <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
       body {
         font-family: Arial, Helvetica, sans-serif;
         font-size: 1vw;
@@ -16,33 +22,14 @@
 
       .landing-shell {
         min-height: 100vh;
-        padding: 24px 0 48px;
+        padding: 0 0 48px;
       }
 
-      .landing-title {
-        width: 100%;
-        margin: 0 auto;
-        padding: 18px 24px;
-        background: #000;
-        color: #fff;
-        text-align: center;
-        font-size: 2.1em;
-        line-height: 1.2;
+      .root-entity .entity-header-row {
+        position: static;
+        padding-right: 15px;
       }
 
-      .landing-details-link {
-        width: 100%;
-        text-align: center;
-        margin: 8px 0 16px;
-      }
-
-      .landing-details-link a {
-        display: inline-block;
-        color: #000;
-        font-size: 1.1em;
-        text-decoration: underline dotted 2px;
-        text-underline-offset: 4px;
-      }
       h3 {
         font-size: 0.6em;
         line-height: 0;
@@ -67,7 +54,7 @@
         z-index: 3000;
         padding: 2vh 3.5vw;
         overflow: auto;
-        background: rgba(0, 0, 0, 0.15);
+        background: rgba(0, 0, 0, 0.45);
       }
       .entity:target {
         display: block;
@@ -77,7 +64,7 @@
         background: #fff;
         min-height: 96vh;
         max-width: 1800px;
-        margin: 150px auto 0;
+        margin: 0 auto;
         overflow-x: hidden;
         box-shadow: 0 10px 26px rgba(17, 17, 17, 0.14);
       }
@@ -364,7 +351,7 @@
 
       .browse p {
         display: inline;
-        margin-left: 5px;
+        margin: 0.5em 0 0 5px;
       }
 
       .find_button {
@@ -378,19 +365,72 @@
         margin-left: 5px;
       }
 
-      .centered-files {
+      /* File previews, the width of the panel's property tables */
+      .file-preview {
+        width: 60%;
+        margin: 20px auto 0;
         display: flex;
-        justify-content: center;
-        align-items: center;
         flex-direction: column;
-        width: 100vw;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .file-frame {
+        width: 100%;
+        height: 70vh;
+        border: 1px solid #ccc;
+        background: #fff;
+        padding: 0;
+      }
+      .file-frame-pdf {
+        height: 85vh;
+      }
+      .file-audio,
+      .file-video,
+      .file-image {
+        width: 100%;
+      }
+      .file-image {
+        height: auto;
+        object-fit: contain;
+      }
+      .file-table {
+        height: auto;
+        max-height: 70vh;
+        overflow: auto;
+      }
+      .file-table table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 0.9em;
+      }
+      .file-table th,
+      .file-table td {
+        border-bottom: 1px solid #e3e3e3;
+        padding: 6px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .file-table th {
+        position: sticky;
+        top: 0;
+        background: #000;
+        color: #fff;
+      }
+      .file-table tbody tr:nth-child(even) {
+        background: #f6f6f4;
+      }
+      .file-note {
+        margin: 0;
+        color: #555;
+      }
+      .file-preview .file-open {
+        align-self: flex-start;
+        color: #000;
+        text-decoration: underline dotted 2px;
+        text-underline-offset: 5px;
       }
 
-      .centered-files a {
-        display: block;
-        margin-top: 25px;
-        margin-bottom: 25px;
-      }
+
 
       select {
         all: unset;
@@ -436,11 +476,143 @@
         color: #000;
       }
 
-      iframe {
-        background-color: #f5f5f5;
-        border: none;
-        padding: 35px;
+      /* Browse by type: a card like the property tables in the entity panels */
+      .type-list {
+        width: 100%;
+        margin-top: 20px;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 10px 26px rgba(17, 17, 17, 0.14);
       }
+      .type-list h2 {
+        margin: 0;
+        padding: 25px 50px;
+        background-color: #000;
+        color: #fff;
+        font-size: 1.5vw;
+      }
+      .type-list-total {
+        font-weight: normal;
+      }
+      .type-list h2 {
+        position: relative;
+        padding-right: 72px;
+      }
+      .type-list .type-list-close {
+        position: absolute;
+        top: 50%;
+        right: 16px;
+        transform: translateY(-50%);
+        width: 34px;
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        border: 1px solid #aebbb5;
+        background: #fff;
+        color: #111;
+        font-size: 18px;
+        line-height: 1;
+        text-decoration: none;
+      }
+      .type-list .type-list-close:hover {
+        background: #f2f2f2;
+      }
+
+      /* Browse by type: a disclosure of links, which works without scripting */
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .type-nav {
+        display: inline-block;
+        min-width: 16em;
+        text-align: left;
+      }
+      .type-nav summary {
+        cursor: pointer;
+        list-style: none;
+        line-height: 1.5em;
+        padding: 0.5em 3.5em 0.5em 1em;
+        border-bottom: 1px solid #4e4e4e;
+        background-color: #f1f1f1;
+        position: relative;
+      }
+      .type-nav summary::-webkit-details-marker {
+        display: none;
+      }
+      .type-nav summary::after {
+        content: "▾";
+        position: absolute;
+        right: 1em;
+        color: #6f6f6f;
+      }
+      .type-nav[open] summary::after {
+        content: "▴";
+      }
+      .type-nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 6px 0;
+        background: #fff;
+        box-shadow: 0 6px 16px rgba(17, 17, 17, 0.14);
+        max-height: 50vh;
+        overflow-y: auto;
+      }
+      .type-nav li a {
+        display: block;
+        padding: 4px 1em;
+        color: #000;
+        text-decoration: none;
+      }
+      .type-nav li a:hover {
+        background: #f0f0ee;
+      }
+      .type-nav-count {
+        color: #6f6f6f;
+      }
+      .type-list-filter {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 15px 50px;
+        background-color: #f0f0ee;
+        border-bottom: 1px solid #ddd;
+      }
+      .type-list-filter label {
+        font-weight: bold;
+      }
+      .type-list-filter input {
+        flex: 1;
+        font: inherit;
+        padding: 0.5em 1em;
+        border: none;
+        border-bottom: 1px solid #4e4e4e;
+        background-color: #fff;
+      }
+      .type-list .long {
+        max-height: 60vh;
+        overflow-y: auto;
+      }
+      .type-list .long > div,
+      .type-list .short > div {
+        padding: 8px 50px;
+      }
+      .type-list .long > div:nth-child(odd),
+      .type-list .short > div:nth-child(odd) {
+        background-color: #f9fbf9;
+      }
+      .type-list .long > div:nth-child(even),
+      .type-list .short > div:nth-child(even) {
+        background-color: #f0f0ee;
+      }
+
+
 
       .home-link {
         font-size: 0.5em !important;
@@ -474,61 +646,66 @@
     </style>
 
     <script>
+      // Filter a long list as the user types. The input, the count and the list (.long) share a
+      // container: the nearest .filterable, or the input's parent.
       function search(input) {
-        li = input.parentNode.getElementsByTagName("div");
-        filter = input.value.toUpperCase();
-        count = li.length;
-        found = 0;
-        for (i = 0; i < li.length; i++) {
-          txtValue = li[i].textContent.toUpperCase() || "";
-          if (txtValue.indexOf(filter) > -1) {
-            li[i].style.display = "";
-            found++;
-          } else {
-            li[i].style.display = "none";
-          }
+        var scope = input.closest(".filterable") || input.parentNode;
+        var items = scope.querySelector(".long").children;
+        var filter = input.value.toUpperCase();
+        var found = 0;
+        for (var i = 0; i < items.length; i++) {
+          var match = (items[i].textContent || "").toUpperCase().indexOf(filter) > -1;
+          items[i].style.display = match ? "" : "none";
+          if (match) found++;
         }
-        input.parentNode.getElementsByClassName("count")[0].innerText =
-          `${found - 1} /  ${count - 1}`;
+        scope.querySelector(".count").innerText = `(${found} / ${items.length})`;
       }
 
+      // The root data entity is the page itself; every other entity is an overlay (.entity, shown by
+      // :target). Closing an overlay goes back to whatever was underneath it (the root page, or a
+      // browse-by-type list), so the page keeps its place.
       document.addEventListener("DOMContentLoaded", function () {
-        var rootOverlay = document.getElementById("{{ data.entryPoint | urlencode }}");
-        var shouldShowRootFromReload = false;
-        try {
-          shouldShowRootFromReload =
-            sessionStorage.getItem("showRootOverlayOnNextLoad") === "1";
-          sessionStorage.removeItem("showRootOverlayOnNextLoad");
-        } catch (e) {
-          // Ignore storage errors in restricted browser contexts.
+        var baseHash = "";
+        function overlayFor(hash) {
+          if (!hash || hash.length < 2) return null;
+          var el = document.getElementById(hash.slice(1));
+          return el && el.classList.contains("entity") ? el : null;
         }
-
-        if (rootOverlay && (shouldShowRootFromReload || !window.location.hash)) {
-          window.location.hash = "#{{ data.entryPoint | urlencode }}";
+        function remember() {
+          if (!overlayFor(window.location.hash)) baseHash = window.location.hash;
         }
+        function closeOverlay() {
+          // An id that isn't in the page clears :target without scrolling
+          window.location.hash = baseHash || "#_";
+        }
+        remember();
+        window.addEventListener("hashchange", remember);
 
         document.querySelectorAll(".entity").forEach(function (overlay) {
           overlay.addEventListener("click", function (event) {
-            if (event.target.closest(".entity-panel")) {
-              return;
+            if (event.target.closest(".entity-close")) {
+              event.preventDefault();
+              closeOverlay();
+            } else if (!event.target.closest(".entity-panel")) {
+              closeOverlay();
             }
-            var closeTarget = overlay.getAttribute("data-close-target");
-            if (!closeTarget) {
-              closeTarget = "{{ data.entryPoint | urlencode }}";
-            }
-            window.location.hash = "#" + closeTarget;
           });
         });
-      });
-
-      window.addEventListener("beforeunload", function () {
-        try {
-          sessionStorage.setItem("showRootOverlayOnNextLoad", "1");
-        } catch (e) {
-          // Ignore storage errors in restricted browser contexts.
-        }
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && overlayFor(window.location.hash)) closeOverlay();
+        });
       });
     </script>
+    <!-- Everything works without scripting except filtering long lists: hide the filter boxes then -->
+    <noscript>
+      <style>
+        .type-list-filter,
+        .property-value > input,
+        .property-value > .count {
+          display: none;
+        }
+      </style>
+    </noscript>
   </head>
 
   <body>
@@ -637,14 +814,16 @@
     {%- endmacro %}
 
     {%- macro typeNav() %}
-      <select onchange="location.href=this.value">
-        <option value="disabled selected">Select a type</option>
-        {%- for type, list in data.types %}
-          {%- if type != "File" %}
-            <option value="#types_{{ type }}">{{ type }}</option>
-          {%- endif %}
-        {%- endfor %}
-      </select>
+      <details class="type-nav">
+        <summary>Select a type</summary>
+        <ul>
+          {%- for type, list in data.types %}
+            {%- if type != "File" %}
+              <li><a href="#types_{{ type }}">{{ type }} <span class="type-nav-count">({{ list.length }})</span></a></li>
+            {%- endif %}
+          {%- endfor %}
+        </ul>
+      </details>
     {%- endmacro %}
 
     {%- macro crateNav() %}
@@ -708,7 +887,7 @@
           {%- if class == "entity" %}
             <a class="entity-close" href="#{{ effectiveCloseTargetId | urlencode }}" title="Close">×</a>
           {%- endif %}
-          {{ root () }}
+          {%- if class == "entity" %}{{ root () }}{%- endif %}
           <h2>
             {%- if item.props and "http://schema.org/name" in item.props and item.props["http://schema.org/name"].fwd %}
               {{ item.props["http://schema.org/name"].fwd[0].value }}
@@ -725,6 +904,7 @@
             <span class="entity-identifier">ID: {{ item.id }}</span>
           </div>
         </div>
+        {%- if class == "root-entity" %}{{ browse() }}{%- endif %}
 
         <!--Section for files if they are avails-->
         {%- set htmlRegex = r/(\.txt)$|(\.html?)$/i %}
@@ -736,41 +916,46 @@
         {%- set pdfRegex = r/pdf$/i %}
 
         {%- if item.type.includes("File") %}
-          <div class="centered-files">
+          <!-- File previews. Frames, audio and video load only when the entity is shown (lazy / preload none) -->
+          <div class="file-preview">
             {%- if htmlRegex.test(item.id) %}
-              <!-- TODO: fix these width="80%"s, they are not valid -->
-              <iframe
-                src="{{ item.id }}"
-                type="text/plain"
-                width="80%"
-                height="500"
-                loading="lazy"
-              ></iframe>
+              <iframe class="file-frame" src="{{ item.id }}" loading="lazy" title="Preview of {{ item.id }}"></iframe>
             {% elif audioRegex.test(item.id) %}
-              <audio controls width="80%">
-                <source src="{{ item.id }}" />
-              </audio>
+              <audio class="file-audio" controls preload="none" src="{{ item.id }}"></audio>
             {% elif vidRegex.test(item.id) %}
-              <video io controls>
-                <source src="{{ item.id }}" />
-              </video>
+              <video class="file-video" controls preload="none" src="{{ item.id }}"></video>
             {% elif imgRegex.test(item.id) %}
-              <img
-                width="80%"
-                style="object-fit: contain"
-                src="{{ item.id }}"
-                loading="lazy"
-              />
+              <img class="file-image" src="{{ item.id }}" loading="lazy" alt="" />
             {% elif mdRegex.test(item.id) %}
               {%- if item.content %}
-                {{ item.content | renderMarkdown | safe }}
+                <div class="file-markdown">{{ item.content | renderMarkdown | safe }}</div>
               {%- else %}
-                <p>Markdown content not available. <a href="{{ item.id }}">View file</a></p>
+                <p>Markdown content not available.</p>
               {%- endif %}
             {% elif pdfRegex.test(item.id) %}
-              <!--          <iframe   src="{{ item.id }}" type="application/pdf" width="100%" height="600px" loading="lazy" />-->
+              <iframe class="file-frame file-frame-pdf" src="{{ item.id }}" loading="lazy" title="PDF: {{ item.id }}"></iframe>
+            {% elif item.csvPreview %}
+              <div class="file-frame file-table">
+                <table>
+                  <thead>
+                    <tr>{%- for cell in item.csvPreview.header %}<th>{{ cell }}</th>{%- endfor %}</tr>
+                  </thead>
+                  <tbody>
+                    {%- for row in item.csvPreview.rows %}
+                      <tr>{%- for cell in row %}<td>{{ cell }}</td>{%- endfor %}</tr>
+                    {%- endfor %}
+                  </tbody>
+                </table>
+              </div>
+              <p class="file-note">
+                {%- if item.csvPreview.total > item.csvPreview.rows.length %}
+                  The first {{ item.csvPreview.rows.length }} of {{ item.csvPreview.total }} rows.
+                {%- else %}
+                  All {{ item.csvPreview.total }} rows.
+                {%- endif %}
+              </p>
             {%- endif %}
-            <a href="{{ item.id }}">Open file location</a>
+            <a class="file-open" href="{{ item.id }}">Open the file</a>
           </div>
         {%- endif %}
 
@@ -816,25 +1001,24 @@
       </div>
     {%- endmacro %}
 
-    <div id="__home__" class="landing-shell">
-      <h1 class="landing-title">
-        {{ data.ids[data.entryPoint].props["http://schema.org/name"].fwd[0].value if data.ids[data.entryPoint].props["http://schema.org/name"] else "RO-Crate" }}
-      </h1>
-      <p class="landing-details-link">
-        <a href="#{{ data.entryPoint | urlencode }}">Details</a>
-      </p>
-
+    {%- macro browse() %}
       <section class="browse">
         {{ crateNav() }}
         {%- for type, list in data.types %}
           <div id="types_{{ type }}" class="drop-down">
-            <div class="entity-grid">
-              <h2>{{ type }} ({{ list.length }})</h2>
+            <div class="type-list filterable">
+              <h2>
+                {{ type }} <span class="type-list-total">({{ list.length }})</span>
+                <a class="type-list-close" href="#_" title="Close">×</a>
+              </h2>
 
               {%- set isLong = list.length > 9 %}
               {%- if isLong %}
-                <input class="border" onkeyup="res = search(this)" />
-                <span class="count"> ({{ list.length }} / {{ list.length }})</span>
+                <div class="type-list-filter">
+                  <label for="filter_{{ type }}">Filter</label>
+                  <input id="filter_{{ type }}" type="search" onkeyup="search(this)" oninput="search(this)" />
+                  <span class="count">({{ list.length }} / {{ list.length }})</span>
+                </div>
               {%- endif %}
 
               <div class="{{ 'long' if isLong else 'short' }}">
@@ -856,10 +1040,16 @@
           </div>
         {%- endfor %}
       </section>
+    {%- endmacro %}
+
+    <div id="__home__" class="landing-shell">
+      {{ display(data.ids[data.entryPoint], "root-entity", data.entryPoint) }}
     </div>
 
     {%- for id, entity in data.ids %}
-      {{ display(entity, "entity", id, "__home__" if id == data.entryPoint else data.entryPoint) }}
+      {%- if id != data.entryPoint %}
+        {{ display(entity, "entity", id, data.entryPoint) }}
+      {%- endif %}
     {%- endfor %}
   </body>
 </html>
